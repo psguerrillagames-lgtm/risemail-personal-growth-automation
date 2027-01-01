@@ -4,8 +4,8 @@ Personal growth email automation built with Python, the Gmail API (OAuth 2.0), H
 
 RiseMail delivers two focused emails directly to your Gmail inbox:
 
-- **Daily Rise (Every morning at 07:00 AM IST):** One motivational quote, author attribution, a short explanation, and one practical action for the day.
-- **Weekly Growth (Every Sunday at 08:00 AM IST):** One personal development lesson with summary, explanation, real-world application, and a seven-day challenge.
+- **Daily Rise (Every morning at 05:00 AM IST):** One motivational quote, author attribution, a short explanation, and one practical action for the day.
+- **Weekly Growth (Every Sunday at 06:00 AM IST):** One personal development lesson with summary, explanation, real-world application, and a seven-day challenge.
 
 ---
 
@@ -123,8 +123,8 @@ In your GitHub repository go to **Settings → Secrets and variables → Actions
 
 | Email | GitHub Cron (UTC) | Local Time (`Asia/Kolkata`) |
 | :--- | :--- | :--- |
-| Daily Rise | `30 1 * * *` | 07:00 AM IST daily |
-| Weekly Growth | `30 2 * * 0` | 08:00 AM IST every Sunday |
+| Daily Rise | `30 23 * * *` | 05:00 AM IST daily |
+| Weekly Growth | `30 0 * * 0` | 06:00 AM IST every Sunday |
 
 You can also trigger a test run anytime from **Actions → RiseMail Automation → Run workflow** (leave `dry_run` checked first).
 
