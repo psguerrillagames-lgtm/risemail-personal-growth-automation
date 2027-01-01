@@ -138,7 +138,9 @@ You can also trigger a test run anytime from **Actions â†’ RiseMail Automation â
 
 ## Screenshots
 
-*Add screenshots of your received Daily Rise and Weekly Growth emails here after your first live send.*
+| Daily Rise | Weekly Growth |
+| :---: | :---: |
+| <img src="docs/screenshots/daily_rise.png" alt="RiseMail Daily Rise email preview" width="320" /> | <img src="docs/screenshots/weekly_growth.png" alt="RiseMail Weekly Growth email preview" width="320" /> |
 
 ## License
 
