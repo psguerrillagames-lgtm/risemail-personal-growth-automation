@@ -1,0 +1,74 @@
+[
+  {
+    "id": "w001",
+    "title": "The Power of Deep Work",
+    "category": "Productivity",
+    "source": "Inspired by Cal Newport's Deep Work",
+    "summary": "Undistracted, single-task focus produces dramatically higher-quality results in less time.",
+    "explanation": "Constant context switching leaves attention residue behind. Even checking a notification briefly forces your brain to pay a recovery cost before it can think deeply again. Protecting even one 60-minute block of distraction-free work each day compounds into a major advantage over a year.",
+    "real_world_application": "Choose one high-value skill or project. Silence notifications, close unrelated tabs, set a timer for 45 to 60 minutes, and work on that single task without checking messages.",
+    "seven_day_challenge": [
+      "Day 1: Pick one recurring 45-minute window for deep work this week.",
+      "Day 2: Complete your first distraction-free session with your phone in another room.",
+      "Day 3: Write down every urge to check your phone during the session without acting on it.",
+      "Day 4: Plan tomorrow's single deep-work goal the night before.",
+      "Day 5: Extend your focus block to 60 minutes if 45 felt comfortable.",
+      "Day 6: Measure what you finished compared to a normal distracted day.",
+      "Day 7: Reflect and lock in your best focus window for next week."
+    ]
+  },
+  {
+    "id": "w002",
+    "title": "The Dichotomy of Control",
+    "category": "Universal Principles",
+    "source": "Stoic Philosophy (Epictetus)",
+    "summary": "Peace and effectiveness come from putting 100% of your energy into what you can control.",
+    "explanation": "Life splits neatly into two buckets: things inside your control (your effort, attitude, preparation, responses) and things outside it (other people's opinions, the weather, past events, final outcomes). Stress rises sharply when we pour energy into the second bucket.",
+    "real_world_application": "Whenever frustration hits, draw two columns: 'In My Control' and 'Outside My Control'. Cross out the second column mentally and act only on the first.",
+    "seven_day_challenge": [
+      "Day 1: List three stressors and sort each into controllable vs uncontrollable.",
+      "Day 2: Pause for 10 seconds before reacting to one frustrating moment.",
+      "Day 3: Replace one complaint with one concrete action you control.",
+      "Day 4: Practice preparing thoroughly for an important task, then releasing worry about the result.",
+      "Day 5: Notice one time you try to manage someone else's reaction and step back.",
+      "Day 6: Write down one thing outside your control you chose to accept calmly.",
+      "Day 7: Review your energy levels and note where calm focus helped most."
+    ]
+  },
+  {
+    "id": "w003",
+    "title": "Extreme Ownership in Practice",
+    "category": "Leadership",
+    "source": "Inspired by Jocko Willink & Leif Babin",
+    "summary": "Taking full responsibility for outcomes removes excuses and turns you into a problem solver.",
+    "explanation": "Blaming circumstances or teammates may feel justified, but it hands away your power to fix the situation. Leaders ask 'What could I have done differently?'—not to beat themselves up, but to uncover the next lever they can improve.",
+    "real_world_application": "When a deadline slips or a misunderstanding happens, resist the reflex to defend yourself first. Own your part clearly, explain what you learned, and propose the fix.",
+    "seven_day_challenge": [
+      "Day 1: Catch yourself once before making an excuse and state the facts plainly.",
+      "Day 2: Own one small mistake promptly and offer a solution.",
+      "Day 3: Check whether a recurring confusion comes from unclear communication on your side.",
+      "Day 4: Clarify expectations in advance on one task or commitment.",
+      "Day 5: Ask a colleague or friend for one honest piece of feedback.",
+      "Day 6: Act on that feedback in a small, visible way.",
+      "Day 7: Journal how ownership changed your confidence this week."
+    ]
+  },
+  {
+    "id": "w004",
+    "title": "The Compound Effect of Tiny Wins",
+    "category": "Psychology & Habits",
+    "source": "Inspired by Darren Hardy & Behavioral Psychology",
+    "summary": "Small positive actions repeated daily create results that feel sudden later, though they were built slowly.",
+    "explanation": "Our brains crave dramatic overnight transformations, so we underestimate a 1% daily improvement. Tiny wins work because they bypass resistance, build self-trust, and stack quietly until they become part of your identity.",
+    "real_world_application": "Shrink your target habit until it feels almost too easy to skip—reading 2 pages, walking 10 minutes, or writing 5 lines of code—and focus solely on keeping the streak alive.",
+    "seven_day_challenge": [
+      "Day 1: Define one 'too small to fail' daily win (under 5 minutes).",
+      "Day 2: Track your win with a visible checkmark after finishing.",
+      "Day 3: Pair the win with an existing habit (e.g., right after morning tea/coffee).",
+      "Day 4: Celebrate completing it—acknowledge the consistency.",
+      "Day 5: Protect the win even on a busy day by doing the minimum version.",
+      "Day 6: Notice if completing it gave you momentum for a bigger task.",
+      "Day 7: Decide whether to keep the same size or gently grow it next week."
+    ]
+  }
+]
