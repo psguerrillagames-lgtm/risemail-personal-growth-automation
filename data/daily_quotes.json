@@ -1,0 +1,72 @@
+[
+  {
+    "id": "q001",
+    "quote": "You do not rise to the level of your goals. You fall to the level of your systems.",
+    "author": "James Clear",
+    "explanation": "Big goals give direction, but daily habits and routines determine what actually gets done when motivation fades.",
+    "action": "Write down one 5-minute habit you will do at the same time every day this week."
+  },
+  {
+    "id": "q002",
+    "quote": "We suffer more often in imagination than in reality.",
+    "author": "Seneca",
+    "explanation": "Most stress comes from replaying worst-case scenarios in our head instead of handling the one concrete step in front of us.",
+    "action": "Pick one worry on your mind and write down the single practical step you can take today."
+  },
+  {
+    "id": "q003",
+    "quote": "Action is the foundational key to all success.",
+    "author": "Pablo Picasso",
+    "explanation": "Planning feels productive, but momentum only begins when you start doing the work imperfectly.",
+    "action": "Start the task you have been postponing and work on it for just 10 uninterrupted minutes."
+  },
+  {
+    "id": "q004",
+    "quote": "Discipline is choosing between what you want now and what you want most.",
+    "author": "Abraham Lincoln (attributed)",
+    "explanation": "Every small choice either invests in your future self or borrows from it.",
+    "action": "Delay one small distraction today until you finish your top priority."
+  },
+  {
+    "id": "q005",
+    "quote": "It is not because things are difficult that we do not dare; it is because we do not dare that they are difficult.",
+    "author": "Seneca",
+    "explanation": "Avoiding a challenge makes it look bigger over time. Facing it once shrinks it to manageable size.",
+    "action": "Send that message, make that call, or ask that question you have been avoiding."
+  },
+  {
+    "id": "q006",
+    "quote": "The best time to plant a tree was 20 years ago. The second best time is now.",
+    "author": "Chinese Proverb",
+    "explanation": "Regretting lost time only wastes more of it. Starting small today beats waiting for ideal conditions.",
+    "action": "Take the smallest possible first step on one long-term goal before tonight."
+  },
+  {
+    "id": "q007",
+    "quote": "Focus on being productive instead of busy.",
+    "author": "Tim Ferriss",
+    "explanation": "Checking off dozens of minor tasks creates motion, not progress. Meaningful work requires protecting time for what truly matters.",
+    "action": "Circle the one task on your list that will matter most a week from now and do it first."
+  },
+  {
+    "id": "q008",
+    "quote": "What you do every day matters more than what you do once in a while.",
+    "author": "Gretchen Rubin",
+    "explanation": "Consistency compounds quietly. Ordinary daily effort outperforms occasional bursts of intensity.",
+    "action": "Complete your most important daily routine today, even if you only do a scaled-down version."
+  },
+  {
+    "id": "q009",
+    "quote": "Clarity precedes mastery.",
+    "author": "Robin Sharma",
+    "explanation": "When your next step is vague, your brain defaults to procrastination. Defining what 'done' looks like unlocks focus.",
+    "action": "Before starting work, write one sentence describing the exact result you want in the next hour."
+  },
+  {
+    "id": "q010",
+    "quote": "Fall seven times, stand up eight.",
+    "author": "Japanese Proverb",
+    "explanation": "Setbacks are feedback, not verdicts. Resilience is simply returning to the work one more time.",
+    "action": "Review one recent mistake, note one lesson from it, and let go of the self-criticism."
+  }
+]
