@@ -10,6 +10,15 @@ from string import Template
 from risemail.lesson_manager import WeeklyLesson
 from risemail.quote_manager import DailyQuote
 
+DEFAULT_DAILY_MASCOT_URL = (
+    "https://raw.githubusercontent.com/psguerrillagames-lgtm/"
+    "risemail-personal-growth-automation/main/assets/daily_mascot.png"
+)
+DEFAULT_WEEKLY_MASCOT_URL = (
+    "https://raw.githubusercontent.com/psguerrillagames-lgtm/"
+    "risemail-personal-growth-automation/main/assets/weekly_mascot.png"
+)
+
 
 @dataclass(frozen=True)
 class RenderedEmail:
@@ -26,14 +35,27 @@ def _load_template(template_path: Path) -> Template:
     return Template(template_path.read_text(encoding="utf-8"))
 
 
+def _default_linkedin_post(quote: DailyQuote) -> str:
+    author = quote.author or "Anonymous"
+    return (
+        f"\"{quote.quote}\"\n"
+        f"— {author}\n\n"
+        f"{quote.explanation}\n\n"
+        f"Today's tiny challenge: {quote.action}\n\n"
+        "#PersonalGrowth #DailyRise #Consistency"
+    )
+
+
 def render_daily_email(
     quote: DailyQuote,
     date_label: str,
     template_path: Path,
+    mascot_url: str = DEFAULT_DAILY_MASCOT_URL,
 ) -> RenderedEmail:
     """Render the Daily Rise email from a quote and HTML template."""
     template = _load_template(template_path)
     author = quote.author or "Anonymous"
+    linkedin_post = quote.linkedin_post or _default_linkedin_post(quote)
 
     html_body = template.safe_substitute(
         date_label=html.escape(date_label),
@@ -41,6 +63,8 @@ def render_daily_email(
         author=html.escape(author),
         explanation=html.escape(quote.explanation),
         action=html.escape(quote.action),
+        linkedin_post=html.escape(linkedin_post).replace("\n", "<br>"),
+        mascot_url=html.escape(mascot_url, quote=True),
     )
 
     text_body = (
@@ -48,7 +72,8 @@ def render_daily_email(
         f"\"{quote.quote}\"\n"
         f"— {author}\n\n"
         f"Why It Matters:\n{quote.explanation}\n\n"
-        f"Today's Action:\n{quote.action}\n"
+        f"Today's Action:\n{quote.action}\n\n"
+        f"LinkedIn Post Idea:\n{linkedin_post}\n"
     )
 
     subject = f"Daily Rise ({date_label}): Your Morning Spark"
@@ -59,12 +84,13 @@ def render_weekly_email(
     lesson: WeeklyLesson,
     date_label: str,
     template_path: Path,
+    mascot_url: str = DEFAULT_WEEKLY_MASCOT_URL,
 ) -> RenderedEmail:
     """Render the Weekly Growth email from a lesson and HTML template."""
     template = _load_template(template_path)
     source = lesson.source or "Personal Growth Library"
     challenge_items_html = "\n                ".join(
-        f"<li style=\"margin-bottom:6px;\">{html.escape(step)}</li>"
+        f"<li style=\"margin-bottom:8px;\">{html.escape(step)}</li>"
         for step in lesson.seven_day_challenge
     )
 
@@ -77,6 +103,7 @@ def render_weekly_email(
         explanation=html.escape(lesson.explanation),
         real_world_application=html.escape(lesson.real_world_application),
         challenge_items=challenge_items_html,
+        mascot_url=html.escape(mascot_url, quote=True),
     )
 
     challenge_text = "\n".join(
