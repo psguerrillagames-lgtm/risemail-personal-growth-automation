@@ -3,58 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daily Rise</title>
-  <style>
-    @keyframes twinkle {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.8); }
-    }
-    .twinkle { display: inline-block; animation: twinkle 2.4s ease-in-out infinite; }
-    .twinkle-slow { display: inline-block; animation: twinkle 3.2s ease-in-out infinite; }
-  </style>
+  <title>RiseMail &bull; Daily Rise</title>
 </head>
-<body style="margin:0;padding:0;background-color:#eef2ff;font-family:Segoe UI,Arial,sans-serif;color:#1f2937;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:28px 14px;">
+<body style="margin:0;padding:0;background-color:$bg_color;font-family:Segoe UI,Arial,sans-serif;color:#f8fafc;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:24px 12px;background-color:$bg_color;">
     <tr>
       <td align="center">
-        <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:20px;overflow:hidden;border:1px solid #dbeafe;box-shadow:0 10px 30px rgba(30,58,138,0.12);">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:$card_gradient;border-radius:26px;overflow:hidden;border:1px solid #3730a3;box-shadow:0 18px 46px rgba(0,0,0,0.45);">
+          <!-- Consistent RiseMail Brand Header -->
           <tr>
-            <td align="center" style="background:linear-gradient(135deg,#1e1b4b,#312e81,#2563eb);padding:26px 28px 22px;color:#ffffff;">
-              <p style="margin:0;font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:#fde68a;">
-                <span class="twinkle">&#10024;</span>&nbsp; RiseMail &bull; Daily Rise &nbsp;<span class="twinkle-slow">&#10022;</span>
-              </p>
-              <img src="$mascot_url" alt="Cute Daily Rise mascot holding a glowing star" width="132" height="132" style="display:block;margin:14px auto 12px;border-radius:28px;border:3px solid rgba(255,255,255,0.28);background-color:#1e1b4b;" />
-              <h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-0.3px;">
-                Good Morning <span class="twinkle" style="color:#fde047;">&#10022;</span>
+            <td style="padding:22px 26px 8px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="left" valign="middle">
+                    <table role="presentation" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td valign="middle" style="padding-right:10px;">
+                          <img src="$logo_icon_url" alt="RiseMail logo" width="38" height="38" style="display:block;border:0;" />
+                        </td>
+                        <td valign="middle">
+                          <p style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.3px;color:#ffffff;line-height:1.1;">Rise<span style="color:#c4b5fd;">Mail</span></p>
+                          <p style="margin:2px 0 0;font-size:11px;color:#cbd5e1;">Your daily dose of growth</p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td align="right" valign="middle">
+                    <span style="display:inline-block;background-color:$badge_bg;border:1px solid $badge_border;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;color:$accent_color;white-space:nowrap;">&#9733;&nbsp;Daily Rise</span>
+                    <p style="margin:6px 4px 0 0;font-size:11px;color:#cbd5e1;">$date_label</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Hero Greeting + Permanent Risi Mascot (Animated Ambient GIF) -->
+          <tr>
+            <td align="center" style="padding:10px 26px 18px;">
+              <h1 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.6px;color:#ffffff;">
+                Good <span style="color:$secondary_color;">Morning</span> <span style="color:$accent_color;">&#10022;</span>
               </h1>
-              <p style="margin:6px 0 0;font-size:13px;color:#dbeafe;">$date_label</p>
+              <p style="margin:6px 0 18px;font-size:14px;color:#e2e8f0;">Keep going, you&rsquo;re doing great!</p>
+              <img src="$mascot_url" alt="Risi holding a glowing golden star ($theme_name)" width="200" height="200" style="display:block;margin:0 auto;border-radius:28px;border:2px solid rgba(255,255,255,0.22);box-shadow:0 12px 32px rgba(253,224,71,0.18);" />
             </td>
           </tr>
+
+          <!-- Content Cards -->
           <tr>
-            <td style="padding:28px 28px 20px;">
-              <div style="background:linear-gradient(135deg,#f8fafc,#eef2ff);border-left:5px solid #4f46e5;border-radius:14px;padding:20px 22px;margin-bottom:22px;">
-                <p style="margin:0 0 8px;font-size:13px;color:#6366f1;letter-spacing:1px;">&#10022; &nbsp;&#10023; &nbsp;&#10022;</p>
-                <p style="margin:0;font-size:20px;line-height:1.5;font-style:italic;color:#111827;">&ldquo;$quote&rdquo;</p>
-                <p style="margin:12px 0 0;font-size:14px;font-weight:600;color:#4338ca;">&mdash; $author</p>
+            <td style="padding:6px 26px 24px;">
+              <!-- Quote Card -->
+              <div style="background-color:rgba(15,12,41,0.68);border:1px solid rgba(196,181,253,0.26);border-radius:18px;padding:22px 24px;margin-bottom:16px;text-align:center;">
+                <p style="margin:0 0 8px;font-size:14px;letter-spacing:4px;color:$accent_color;">&#10022; &#10023; &#10022;</p>
+                <p style="margin:0;font-size:21px;line-height:1.48;font-style:italic;color:#f8fafc;">&ldquo;$quote&rdquo;</p>
+                <p style="margin:12px 0 0;font-size:13px;font-weight:600;color:#cbd5e1;">&mdash; $author</p>
               </div>
 
-              <h2 style="margin:0 0 8px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#6b7280;">&#10022; Why It Matters</h2>
-              <p style="margin:0 0 22px;font-size:15px;line-height:1.65;color:#374151;">$explanation</p>
-
-              <div style="background-color:#fef9c3;border:1px solid #fde047;border-radius:14px;padding:18px 20px;margin-bottom:20px;">
-                <h2 style="margin:0 0 6px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#a16207;">&#10024; Today&rsquo;s Tiny Action</h2>
-                <p style="margin:0;font-size:15px;line-height:1.6;color:#713f12;">$action</p>
+              <!-- Thought to Carry -->
+              <div style="background-color:rgba(24,20,58,0.72);border:1px solid rgba(196,181,253,0.22);border-radius:16px;padding:16px 20px;margin-bottom:14px;">
+                <p style="margin:0 0 5px;font-size:13px;font-weight:700;color:$accent_color;">&#128161;&nbsp; A thought to carry</p>
+                <p style="margin:0;font-size:14px;line-height:1.6;color:#e2e8f0;">$explanation</p>
               </div>
 
-              <div style="background-color:#f0f9ff;border:1px dashed #7dd3fc;border-radius:14px;padding:18px 20px;">
-                <h2 style="margin:0 0 8px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#0369a1;">&#10023; Ready for LinkedIn</h2>
-                <p style="margin:0;font-size:14px;line-height:1.65;color:#0c4a6e;">$linkedin_post</p>
+              <!-- Today's Little Mission -->
+              <div style="background-color:rgba(24,20,58,0.72);border:1px solid rgba(196,181,253,0.28);border-radius:16px;padding:16px 20px;margin-bottom:14px;">
+                <p style="margin:0 0 5px;font-size:13px;font-weight:700;color:$secondary_color;">&#128640;&nbsp; Today&rsquo;s Little Mission</p>
+                <p style="margin:0;font-size:14px;line-height:1.6;color:#f1f5f9;">$action</p>
+              </div>
+
+              <!-- LinkedIn Post Box -->
+              <div style="background-color:rgba(12,24,48,0.72);border:1px dashed rgba(125,211,252,0.48);border-radius:16px;padding:16px 20px;">
+                <p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#7dd3fc;">&#10024;&nbsp; Ready for LinkedIn</p>
+                <p style="margin:0;font-size:13px;line-height:1.6;color:#e0f2fe;">$linkedin_post</p>
               </div>
             </td>
           </tr>
+
+          <!-- Signature Footer -->
           <tr>
-            <td style="background-color:#f8fafc;padding:16px 28px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;text-align:center;">
-              &#10024; Sent with warmth by RiseMail &bull; Shine bright, one small step at a time. &#10024;
+            <td style="padding:16px 26px 22px;border-top:1px solid rgba(196,181,253,0.18);text-align:center;">
+              <p style="margin:0;font-size:12px;color:#cbd5e1;">
+                Small steps. Consistent growth. <span style="color:$accent_color;">&#10024;</span>
+                &nbsp;|&nbsp;
+                <img src="$logo_icon_url" alt="" width="15" height="15" style="vertical-align:middle;border:0;margin-right:3px;" />
+                <strong style="color:#ffffff;">Rise<span style="color:#c4b5fd;">Mail</span></strong>
+              </p>
             </td>
           </tr>
         </table>

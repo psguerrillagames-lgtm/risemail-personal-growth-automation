@@ -3,55 +3,87 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weekly Growth</title>
-  <style>
-    @keyframes twinkle {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.8); }
-    }
-    .twinkle { display: inline-block; animation: twinkle 2.4s ease-in-out infinite; }
-    .twinkle-slow { display: inline-block; animation: twinkle 3.2s ease-in-out infinite; }
-  </style>
+  <title>RiseMail &bull; Weekly Growth</title>
 </head>
-<body style="margin:0;padding:0;background-color:#ecfdf5;font-family:Segoe UI,Arial,sans-serif;color:#1f2937;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:28px 14px;">
+<body style="margin:0;padding:0;background-color:$bg_color;font-family:Segoe UI,Arial,sans-serif;color:#f8fafc;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:24px 12px;background-color:$bg_color;">
     <tr>
       <td align="center">
-        <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:20px;overflow:hidden;border:1px solid #a7f3d0;box-shadow:0 10px 30px rgba(6,78,59,0.12);">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:$card_gradient;border-radius:26px;overflow:hidden;border:1px solid #3730a3;box-shadow:0 18px 46px rgba(0,0,0,0.45);">
+          <!-- Consistent RiseMail Brand Header -->
           <tr>
-            <td align="center" style="background:linear-gradient(135deg,#064e3b,#047857,#0d9488);padding:26px 28px 22px;color:#ffffff;">
-              <p style="margin:0;font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:#fde68a;">
-                <span class="twinkle">&#10024;</span>&nbsp; RiseMail &bull; Weekly Growth &nbsp;<span class="twinkle-slow">&#10022;</span>
-              </p>
-              <img src="$mascot_url" alt="Cute Weekly Growth owl mascot reading a glowing book" width="132" height="132" style="display:block;margin:14px auto 12px;border-radius:28px;border:3px solid rgba(255,255,255,0.28);background-color:#064e3b;" />
-              <h1 style="margin:0;font-size:25px;font-weight:700;">$title</h1>
-              <p style="margin:8px 0 0;font-size:13px;color:#d1fae5;">$category &bull; $date_label</p>
+            <td style="padding:22px 26px 8px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="left" valign="middle">
+                    <table role="presentation" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td valign="middle" style="padding-right:10px;">
+                          <img src="$logo_icon_url" alt="RiseMail logo" width="38" height="38" style="display:block;border:0;" />
+                        </td>
+                        <td valign="middle">
+                          <p style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.3px;color:#ffffff;line-height:1.1;">Rise<span style="color:#c4b5fd;">Mail</span></p>
+                          <p style="margin:2px 0 0;font-size:11px;color:#cbd5e1;">Your daily dose of growth</p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td align="right" valign="middle">
+                    <span style="display:inline-block;background-color:$badge_bg;border:1px solid $badge_border;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;color:$accent_color;white-space:nowrap;">&#9733;&nbsp;Weekly Growth</span>
+                    <p style="margin:6px 4px 0 0;font-size:11px;color:#cbd5e1;">$date_label</p>
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
+
+          <!-- Hero Greeting + Permanent Risi Mascot (Animated Ambient GIF) -->
           <tr>
-            <td style="padding:28px 28px 20px;">
-              <p style="margin:0 0 8px;font-size:13px;color:#059669;font-weight:600;">&#10022; $source</p>
-              <p style="margin:0 0 22px;font-size:17px;line-height:1.55;font-weight:600;color:#111827;">$summary</p>
+            <td align="center" style="padding:10px 26px 18px;">
+              <p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:$secondary_color;">$category</p>
+              <h1 style="margin:0;font-size:28px;font-weight:800;letter-spacing:-0.4px;color:#ffffff;">
+                $title <span style="color:$accent_color;">&#10022;</span>
+              </h1>
+              <p style="margin:6px 0 18px;font-size:13px;color:#cbd5e1;">$source</p>
+              <img src="$mascot_url" alt="Risi holding a glowing golden star ($theme_name)" width="184" height="184" style="display:block;margin:0 auto;border-radius:26px;border:2px solid rgba(255,255,255,0.22);box-shadow:0 12px 32px rgba(253,224,71,0.18);" />
+            </td>
+          </tr>
 
-              <h2 style="margin:0 0 8px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#6b7280;">&#10022; Core Lesson</h2>
-              <p style="margin:0 0 22px;font-size:15px;line-height:1.65;color:#374151;">$explanation</p>
-
-              <div style="background-color:#ecfdf5;border:1px solid #6ee7b7;border-radius:14px;padding:18px 20px;margin-bottom:22px;">
-                <h2 style="margin:0 0 6px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#047857;">&#10024; Real-World Application</h2>
-                <p style="margin:0;font-size:15px;line-height:1.6;color:#065f46;">$real_world_application</p>
+          <!-- Content Cards -->
+          <tr>
+            <td style="padding:6px 26px 24px;">
+              <div style="background-color:rgba(15,12,41,0.68);border:1px solid rgba(196,181,253,0.26);border-radius:18px;padding:18px 22px;margin-bottom:14px;">
+                <p style="margin:0;font-size:16px;line-height:1.55;font-weight:600;color:#f8fafc;">$summary</p>
               </div>
 
-              <div style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px 22px;">
-                <h2 style="margin:0 0 12px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#0f766e;">&#10023; Seven-Day Challenge</h2>
-                <ol style="margin:0;padding-left:20px;font-size:15px;line-height:1.7;color:#374151;">
+              <div style="background-color:rgba(24,20,58,0.72);border:1px solid rgba(196,181,253,0.22);border-radius:16px;padding:16px 20px;margin-bottom:14px;">
+                <p style="margin:0 0 6px;font-size:13px;font-weight:700;color:$accent_color;">&#128161;&nbsp; Core Lesson</p>
+                <p style="margin:0;font-size:14px;line-height:1.65;color:#e2e8f0;">$explanation</p>
+              </div>
+
+              <div style="background-color:rgba(24,20,58,0.72);border:1px solid rgba(196,181,253,0.28);border-radius:16px;padding:16px 20px;margin-bottom:14px;">
+                <p style="margin:0 0 6px;font-size:13px;font-weight:700;color:$secondary_color;">&#128640;&nbsp; Real-World Application</p>
+                <p style="margin:0;font-size:14px;line-height:1.6;color:#f1f5f9;">$real_world_application</p>
+              </div>
+
+              <div style="background-color:rgba(15,12,41,0.68);border:1px solid rgba(253,224,71,0.26);border-radius:16px;padding:18px 22px;">
+                <p style="margin:0 0 10px;font-size:13px;font-weight:700;color:$accent_color;">&#10024;&nbsp; Seven-Day Challenge</p>
+                <ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.68;color:#e2e8f0;">
                   $challenge_items
                 </ol>
               </div>
             </td>
           </tr>
+
+          <!-- Signature Footer -->
           <tr>
-            <td style="background-color:#f8fafc;padding:16px 28px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;text-align:center;">
-              &#10024; Sent with warmth by RiseMail &bull; Build brighter weeks, one lesson at a time. &#10024;
+            <td style="padding:16px 26px 22px;border-top:1px solid rgba(196,181,253,0.18);text-align:center;">
+              <p style="margin:0;font-size:12px;color:#cbd5e1;">
+                Small steps. Consistent growth. <span style="color:$accent_color;">&#10024;</span>
+                &nbsp;|&nbsp;
+                <img src="$logo_icon_url" alt="" width="15" height="15" style="vertical-align:middle;border:0;margin-right:3px;" />
+                <strong style="color:#ffffff;">Rise<span style="color:#c4b5fd;">Mail</span></strong>
+              </p>
             </td>
           </tr>
         </table>
