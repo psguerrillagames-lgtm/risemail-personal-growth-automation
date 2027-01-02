@@ -3,87 +3,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RiseMail &bull; Weekly Growth</title>
+  <title>RiseMail &bull; Weekly Special Edition</title>
 </head>
-<body style="margin:0;padding:0;background-color:$bg_color;font-family:Segoe UI,Arial,sans-serif;color:#f8fafc;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:24px 12px;background-color:$bg_color;">
+<body style="margin:0;padding:0;background-color:#09071a;font-family:Segoe UI,Arial,sans-serif;color:#f8fafc;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:14px 8px;background-color:#09071a;">
     <tr>
       <td align="center">
-        <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:$card_gradient;border-radius:26px;overflow:hidden;border:1px solid #3730a3;box-shadow:0 18px 46px rgba(0,0,0,0.45);">
-          <!-- Consistent RiseMail Brand Header -->
+        <table role="presentation" width="520" cellspacing="0" cellpadding="0" style="max-width:520px;width:100%;table-layout:fixed;background-color:#120d2e;background:$card_gradient;border-radius:26px;overflow:hidden;border:1px solid #2e2466;">
+          <!-- Header: Consistent Logo + Sunday Special Badge -->
           <tr>
-            <td style="padding:22px 26px 8px;">
+            <td style="padding:16px 20px 6px;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td align="left" valign="middle">
+                  <td align="left" valign="top">
                     <table role="presentation" cellspacing="0" cellpadding="0">
                       <tr>
-                        <td valign="middle" style="padding-right:10px;">
-                          <img src="$logo_icon_url" alt="RiseMail logo" width="38" height="38" style="display:block;border:0;" />
+                        <td valign="middle" style="width:42px;padding-right:8px;">
+                          <img src="$logo_icon_url" alt="" width="34" height="34" style="display:block;width:34px;height:34px;border:0;" />
                         </td>
                         <td valign="middle">
                           <p style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.3px;color:#ffffff;line-height:1.1;">Rise<span style="color:#c4b5fd;">Mail</span></p>
-                          <p style="margin:2px 0 0;font-size:11px;color:#cbd5e1;">Your daily dose of growth</p>
+                          <p style="margin:2px 0 0;font-size:11px;color:#cbd5e1;white-space:nowrap;">Sunday Special Edition</p>
                         </td>
                       </tr>
                     </table>
                   </td>
-                  <td align="right" valign="middle">
-                    <span style="display:inline-block;background-color:$badge_bg;border:1px solid $badge_border;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;color:$accent_color;white-space:nowrap;">&#9733;&nbsp;Weekly Growth</span>
-                    <p style="margin:6px 4px 0 0;font-size:11px;color:#cbd5e1;">$date_label</p>
+                  <td align="right" valign="top" style="white-space:nowrap;">
+                    <span style="display:inline-block;background-color:$badge_bg;border:1px solid $badge_border;border-radius:999px;padding:4px 12px;font-size:11px;font-weight:700;color:$accent_color;white-space:nowrap;">&#9733;&nbsp;Weekly Growth</span>
+                    <p style="margin:5px 2px 0 0;font-size:11px;color:#e2e8f0;text-align:right;white-space:nowrap;">$date_label</p>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- Hero Greeting + Permanent Risi Mascot (Animated Ambient GIF) -->
+          <!-- Hero Title + Risi Reading a Journal -->
           <tr>
-            <td align="center" style="padding:10px 26px 18px;">
-              <p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:$secondary_color;">$category</p>
-              <h1 style="margin:0;font-size:28px;font-weight:800;letter-spacing:-0.4px;color:#ffffff;">
+            <td align="center" style="padding:6px 20px 10px;">
+              <p style="margin:0 0 4px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:$secondary_color;">$category</p>
+              <h1 style="margin:0;font-size:26px;font-weight:800;letter-spacing:-0.4px;color:#ffffff;line-height:1.2;">
                 $title <span style="color:$accent_color;">&#10022;</span>
               </h1>
-              <p style="margin:6px 0 18px;font-size:13px;color:#cbd5e1;">$source</p>
-              <img src="$mascot_url" alt="Risi holding a glowing golden star ($theme_name)" width="184" height="184" style="display:block;margin:0 auto;border-radius:26px;border:2px solid rgba(255,255,255,0.22);box-shadow:0 12px 32px rgba(253,224,71,0.18);" />
+              <p style="margin:4px 0 12px;font-size:12px;color:#cbd5e1;">$source</p>
+              <img src="$reading_risi_url" alt="Risi reading a journal" width="320" style="display:block;width:100%;max-width:320px;height:auto;border-radius:18px;border:1px solid #352b70;" />
             </td>
           </tr>
 
-          <!-- Content Cards -->
+          <!-- Weekly Quote / Summary Card -->
           <tr>
-            <td style="padding:6px 26px 24px;">
-              <div style="background-color:rgba(15,12,41,0.68);border:1px solid rgba(196,181,253,0.26);border-radius:18px;padding:18px 22px;margin-bottom:14px;">
-                <p style="margin:0;font-size:16px;line-height:1.55;font-weight:600;color:#f8fafc;">$summary</p>
-              </div>
-
-              <div style="background-color:rgba(24,20,58,0.72);border:1px solid rgba(196,181,253,0.22);border-radius:16px;padding:16px 20px;margin-bottom:14px;">
-                <p style="margin:0 0 6px;font-size:13px;font-weight:700;color:$accent_color;">&#128161;&nbsp; Core Lesson</p>
-                <p style="margin:0;font-size:14px;line-height:1.65;color:#e2e8f0;">$explanation</p>
-              </div>
-
-              <div style="background-color:rgba(24,20,58,0.72);border:1px solid rgba(196,181,253,0.28);border-radius:16px;padding:16px 20px;margin-bottom:14px;">
-                <p style="margin:0 0 6px;font-size:13px;font-weight:700;color:$secondary_color;">&#128640;&nbsp; Real-World Application</p>
-                <p style="margin:0;font-size:14px;line-height:1.6;color:#f1f5f9;">$real_world_application</p>
-              </div>
-
-              <div style="background-color:rgba(15,12,41,0.68);border:1px solid rgba(253,224,71,0.26);border-radius:16px;padding:18px 22px;">
-                <p style="margin:0 0 10px;font-size:13px;font-weight:700;color:$accent_color;">&#10024;&nbsp; Seven-Day Challenge</p>
-                <ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.68;color:#e2e8f0;">
-                  $challenge_items
-                </ol>
-              </div>
+            <td style="padding:0 20px 10px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;background-color:#18133a;border:1px solid #352b70;border-radius:16px;">
+                <tr>
+                  <td style="padding:14px 18px;word-wrap:break-word;overflow-wrap:break-word;">
+                    <p style="margin:0 0 4px;font-size:12px;font-weight:700;font-style:italic;color:$accent_color;">Weekly Quote &amp; Focus</p>
+                    <p style="margin:0;font-size:15px;line-height:1.5;font-weight:600;color:#f8fafc;">$summary</p>
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
+
+          <!-- Life Principle -->
+          <tr>
+            <td style="padding:0 20px 10px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;background-color:#18133a;border:1px solid #352b70;border-radius:16px;">
+                <tr>
+                  <td align="center" valign="middle" style="width:66px;padding:12px 0 12px 12px;">
+                    <img src="$bulb_icon_url" alt="" width="46" height="46" style="display:block;width:46px;height:46px;border:0;border-radius:10px;" />
+                  </td>
+                  <td valign="middle" style="padding:14px 16px 14px 8px;word-wrap:break-word;overflow-wrap:break-word;">
+                    <p style="margin:0 0 3px;font-size:13px;font-weight:700;font-style:italic;color:$accent_color;">Life Principle</p>
+                    <p style="margin:0;font-size:13px;line-height:1.5;color:#f1f5f9;">$explanation</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Practical Technique -->
+          <tr>
+            <td style="padding:0 20px 10px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;background-color:#18133a;border:1px solid #352b70;border-radius:16px;">
+                <tr>
+                  <td align="center" valign="middle" style="width:66px;padding:12px 0 12px 12px;">
+                    <img src="$rocket_icon_url" alt="" width="46" height="46" style="display:block;width:46px;height:46px;border:0;border-radius:10px;" />
+                  </td>
+                  <td valign="middle" style="padding:14px 16px 14px 8px;word-wrap:break-word;overflow-wrap:break-word;">
+                    <p style="margin:0 0 3px;font-size:13px;font-weight:700;font-style:italic;color:#c4b5fd;">Practical Technique</p>
+                    <p style="margin:0;font-size:13px;line-height:1.5;color:#f1f5f9;">$real_world_application</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Weekly Reflection & 7-Day Plan -->
+          <tr>
+            <td style="padding:0 20px 12px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;background-color:#18133a;border:1px solid #352b70;border-radius:16px;">
+                <tr>
+                  <td style="padding:14px 18px;word-wrap:break-word;overflow-wrap:break-word;">
+                    <p style="margin:0 0 8px;font-size:13px;font-weight:700;font-style:italic;color:$accent_color;">Weekly Reflection &amp; Seven-Day Challenge</p>
+                    <ol style="margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:#e2e8f0;">
+                      $challenge_items
+                    </ol>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          $feedback_block
 
           <!-- Signature Footer -->
           <tr>
-            <td style="padding:16px 26px 22px;border-top:1px solid rgba(196,181,253,0.18);text-align:center;">
-              <p style="margin:0;font-size:12px;color:#cbd5e1;">
-                Small steps. Consistent growth. <span style="color:$accent_color;">&#10024;</span>
-                &nbsp;|&nbsp;
-                <img src="$logo_icon_url" alt="" width="15" height="15" style="vertical-align:middle;border:0;margin-right:3px;" />
-                <strong style="color:#ffffff;">Rise<span style="color:#c4b5fd;">Mail</span></strong>
-              </p>
+            <td style="padding:8px 18px 12px;border-top:1px solid #2e2466;background-color:#0f0a28;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="left" valign="middle">
+                    <p style="margin:0;font-size:12px;color:#e2e8f0;">
+                      Small steps. Consistent growth. <span style="color:$accent_color;">&#10024;</span>
+                      &nbsp;|&nbsp;
+                      <img src="$logo_icon_url" alt="" width="14" height="14" style="display:inline-block;vertical-align:middle;border:0;margin-right:3px;" />
+                      <strong style="color:#ffffff;">Rise<span style="color:#c4b5fd;">Mail</span></strong>
+                    </p>
+                  </td>
+                  <td align="right" valign="bottom" style="width:82px;">
+                    <img src="$sleeping_risi_url" alt="" width="76" height="57" style="display:block;width:76px;height:57px;border:0;border-radius:10px;" />
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
         </table>

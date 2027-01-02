@@ -5,88 +5,135 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RiseMail &bull; Daily Rise</title>
 </head>
-<body style="margin:0;padding:0;background-color:$bg_color;font-family:Segoe UI,Arial,sans-serif;color:#f8fafc;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:24px 12px;background-color:$bg_color;">
+<body style="margin:0;padding:0;background-color:#09071a;font-family:Segoe UI,Arial,sans-serif;color:#f8fafc;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:14px 8px;background-color:#09071a;">
     <tr>
       <td align="center">
-        <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:$card_gradient;border-radius:26px;overflow:hidden;border:1px solid #3730a3;box-shadow:0 18px 46px rgba(0,0,0,0.45);">
-          <!-- Consistent RiseMail Brand Header -->
+        <table role="presentation" width="520" cellspacing="0" cellpadding="0" style="max-width:520px;width:100%;table-layout:fixed;background-color:#120d2e;background:$card_gradient;border-radius:26px;overflow:hidden;border:1px solid #2e2466;">
+          <!-- Header: Consistent Logo + Properly Aligned Date -->
           <tr>
-            <td style="padding:22px 26px 8px;">
+            <td style="padding:16px 20px 6px;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td align="left" valign="middle">
+                  <td align="left" valign="top">
                     <table role="presentation" cellspacing="0" cellpadding="0">
                       <tr>
-                        <td valign="middle" style="padding-right:10px;">
-                          <img src="$logo_icon_url" alt="RiseMail logo" width="38" height="38" style="display:block;border:0;" />
+                        <td valign="middle" style="width:42px;padding-right:8px;">
+                          <img src="$logo_icon_url" alt="" width="34" height="34" style="display:block;width:34px;height:34px;border:0;" />
                         </td>
                         <td valign="middle">
                           <p style="margin:0;font-size:20px;font-weight:800;letter-spacing:-0.3px;color:#ffffff;line-height:1.1;">Rise<span style="color:#c4b5fd;">Mail</span></p>
-                          <p style="margin:2px 0 0;font-size:11px;color:#cbd5e1;">Your daily dose of growth</p>
+                          <p style="margin:2px 0 0;font-size:11px;color:#cbd5e1;white-space:nowrap;">Your daily dose of growth</p>
                         </td>
                       </tr>
                     </table>
                   </td>
-                  <td align="right" valign="middle">
-                    <span style="display:inline-block;background-color:$badge_bg;border:1px solid $badge_border;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;color:$accent_color;white-space:nowrap;">&#9733;&nbsp;Daily Rise</span>
-                    <p style="margin:6px 4px 0 0;font-size:11px;color:#cbd5e1;">$date_label</p>
+                  <td align="right" valign="top" style="white-space:nowrap;">
+                    <span style="display:inline-block;background-color:$badge_bg;border:1px solid $badge_border;border-radius:999px;padding:4px 12px;font-size:11px;font-weight:700;color:$accent_color;white-space:nowrap;">&#9733;&nbsp;Daily Rise</span>
+                    <p style="margin:5px 2px 0 0;font-size:11px;color:#e2e8f0;text-align:right;white-space:nowrap;">$date_label</p>
+                    $streak_block
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- Hero Greeting + Permanent Risi Mascot (Animated Ambient GIF) -->
+          <!-- Hero Greeting -->
           <tr>
-            <td align="center" style="padding:10px 26px 18px;">
-              <h1 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.6px;color:#ffffff;">
-                Good <span style="color:$secondary_color;">Morning</span> <span style="color:$accent_color;">&#10022;</span>
+            <td align="center" style="padding:6px 20px 6px;">
+              <h1 style="margin:0;font-size:32px;font-weight:900;font-style:italic;letter-spacing:-0.6px;color:#ffffff;line-height:1.12;">
+                Good <span style="color:#c4b5fd;">Morning</span> <span style="color:$accent_color;font-style:normal;">&#10022;</span>
               </h1>
-              <p style="margin:6px 0 18px;font-size:14px;color:#e2e8f0;">Keep going, you&rsquo;re doing great!</p>
-              <img src="$mascot_url" alt="Risi holding a glowing golden star ($theme_name)" width="200" height="200" style="display:block;margin:0 auto;border-radius:28px;border:2px solid rgba(255,255,255,0.22);box-shadow:0 12px 32px rgba(253,224,71,0.18);" />
+              <p style="margin:4px 0 0;font-size:13px;color:#e2e8f0;">Keep going, you&rsquo;re doing great!</p>
             </td>
           </tr>
 
-          <!-- Content Cards -->
+          <!-- Seamless Risi Hero (Animated GIF with static PNG fallback hosted in repo) -->
           <tr>
-            <td style="padding:6px 26px 24px;">
-              <!-- Quote Card -->
-              <div style="background-color:rgba(15,12,41,0.68);border:1px solid rgba(196,181,253,0.26);border-radius:18px;padding:22px 24px;margin-bottom:16px;text-align:center;">
-                <p style="margin:0 0 8px;font-size:14px;letter-spacing:4px;color:$accent_color;">&#10022; &#10023; &#10022;</p>
-                <p style="margin:0;font-size:21px;line-height:1.48;font-style:italic;color:#f8fafc;">&ldquo;$quote&rdquo;</p>
-                <p style="margin:12px 0 0;font-size:13px;font-weight:600;color:#cbd5e1;">&mdash; $author</p>
-              </div>
-
-              <!-- Thought to Carry -->
-              <div style="background-color:rgba(24,20,58,0.72);border:1px solid rgba(196,181,253,0.22);border-radius:16px;padding:16px 20px;margin-bottom:14px;">
-                <p style="margin:0 0 5px;font-size:13px;font-weight:700;color:$accent_color;">&#128161;&nbsp; A thought to carry</p>
-                <p style="margin:0;font-size:14px;line-height:1.6;color:#e2e8f0;">$explanation</p>
-              </div>
-
-              <!-- Today's Little Mission -->
-              <div style="background-color:rgba(24,20,58,0.72);border:1px solid rgba(196,181,253,0.28);border-radius:16px;padding:16px 20px;margin-bottom:14px;">
-                <p style="margin:0 0 5px;font-size:13px;font-weight:700;color:$secondary_color;">&#128640;&nbsp; Today&rsquo;s Little Mission</p>
-                <p style="margin:0;font-size:14px;line-height:1.6;color:#f1f5f9;">$action</p>
-              </div>
-
-              <!-- LinkedIn Post Box -->
-              <div style="background-color:rgba(12,24,48,0.72);border:1px dashed rgba(125,211,252,0.48);border-radius:16px;padding:16px 20px;">
-                <p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#7dd3fc;">&#10024;&nbsp; Ready for LinkedIn</p>
-                <p style="margin:0;font-size:13px;line-height:1.6;color:#e0f2fe;">$linkedin_post</p>
-              </div>
+            <td align="center" style="padding:0 0 10px;line-height:0;">
+              <img src="$mascot_url" alt="Risi" width="520" style="display:block;width:100%;max-width:520px;height:auto;border:0;font-size:12px;color:#cbd5e1;" />
             </td>
           </tr>
+
+          <!-- Card 1: Quote (Consistent width/padding/border/radius) -->
+          <tr>
+            <td style="padding:0 20px 10px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;background-color:#18133a;border:1px solid #352b70;border-radius:16px;">
+                <tr>
+                  <td style="padding:16px 18px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td align="left" valign="top" style="width:26px;font-family:Georgia,serif;font-size:40px;line-height:0.7;color:#c4b5fd;padding-top:4px;">&ldquo;</td>
+                        <td align="center" valign="middle" style="word-wrap:break-word;overflow-wrap:break-word;">
+                          <p style="margin:0;font-family:Georgia,serif;font-size:19px;line-height:1.45;font-style:italic;color:#f8fafc;">&ldquo;$quote&rdquo;</p>
+                          <p style="margin:8px 0 0;font-size:13px;font-weight:600;color:#cbd5e1;">&mdash; $author</p>
+                        </td>
+                        <td align="right" valign="bottom" style="width:20px;font-size:14px;color:$accent_color;">&#10022;</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Card 2: A thought to carry -->
+          <tr>
+            <td style="padding:0 20px 10px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;background-color:#18133a;border:1px solid #352b70;border-radius:16px;">
+                <tr>
+                  <td align="center" valign="middle" style="width:66px;padding:12px 0 12px 12px;">
+                    <img src="$bulb_icon_url" alt="" width="48" height="48" style="display:block;width:48px;height:48px;border:0;border-radius:10px;" />
+                  </td>
+                  <td valign="middle" style="padding:14px 16px 14px 8px;word-wrap:break-word;overflow-wrap:break-word;">
+                    <p style="margin:0 0 3px;font-size:14px;font-weight:700;font-style:italic;color:$accent_color;">A thought to carry</p>
+                    <p style="margin:0;font-size:14px;line-height:1.48;color:#f1f5f9;">$explanation</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Card 3: Today's Little Mission -->
+          <tr>
+            <td style="padding:0 20px 12px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;background-color:#18133a;border:1px solid #352b70;border-radius:16px;">
+                <tr>
+                  <td align="center" valign="middle" style="width:66px;padding:12px 0 12px 12px;">
+                    <img src="$rocket_icon_url" alt="" width="48" height="48" style="display:block;width:48px;height:48px;border:0;border-radius:10px;" />
+                  </td>
+                  <td valign="middle" style="padding:14px 10px 14px 8px;word-wrap:break-word;overflow-wrap:break-word;">
+                    <p style="margin:0 0 3px;font-size:14px;font-weight:700;font-style:italic;color:#c4b5fd;">Today&rsquo;s Little Mission</p>
+                    <p style="margin:0;font-size:14px;line-height:1.48;color:#f1f5f9;">$action</p>
+                  </td>
+                  <td align="right" valign="middle" style="width:44px;padding:12px 14px 12px 0;">
+                    <span style="display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:999px;background-color:#5b21b6;border:1px solid #a78bfa;color:#ffffff;font-size:14px;font-weight:700;">&#8594;</span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          $feedback_block
 
           <!-- Signature Footer -->
           <tr>
-            <td style="padding:16px 26px 22px;border-top:1px solid rgba(196,181,253,0.18);text-align:center;">
-              <p style="margin:0;font-size:12px;color:#cbd5e1;">
-                Small steps. Consistent growth. <span style="color:$accent_color;">&#10024;</span>
-                &nbsp;|&nbsp;
-                <img src="$logo_icon_url" alt="" width="15" height="15" style="vertical-align:middle;border:0;margin-right:3px;" />
-                <strong style="color:#ffffff;">Rise<span style="color:#c4b5fd;">Mail</span></strong>
-              </p>
+            <td style="padding:8px 18px 12px;border-top:1px solid #2e2466;background-color:#0f0a28;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="left" valign="middle">
+                    <p style="margin:0;font-size:12px;color:#e2e8f0;">
+                      Small steps. Consistent growth. <span style="color:$accent_color;">&#10024;</span>
+                      &nbsp;|&nbsp;
+                      <img src="$logo_icon_url" alt="" width="14" height="14" style="display:inline-block;vertical-align:middle;border:0;margin-right:3px;" />
+                      <strong style="color:#ffffff;">Rise<span style="color:#c4b5fd;">Mail</span></strong>
+                    </p>
+                  </td>
+                  <td align="right" valign="bottom" style="width:82px;">
+                    <img src="$sleeping_risi_url" alt="" width="76" height="57" style="display:block;width:76px;height:57px;border:0;border-radius:10px;" />
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
         </table>
