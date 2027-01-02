@@ -13,19 +13,20 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-SOURCE_RISI = PROJECT_ROOT / "assets" / "daily_mascot.png"
+SOURCE_RISI = PROJECT_ROOT / "assets" / "brand" / "risi_cloud_master.png"
 BRAND_DIR = PROJECT_ROOT / "assets" / "brand"
 AMBIENT_DIR = PROJECT_ROOT / "assets" / "ambient"
 
-CANVAS_SIZE = 320
+CANVAS_WIDTH = 440
+CANVAS_HEIGHT = 330
 FRAME_COUNT = 18
 FRAME_DURATION_MS = 95
 
 
-def _rounded_mask(size: int, radius: int) -> Image.Image:
-    mask = Image.new("L", (size, size), 0)
+def _rounded_mask(width: int, height: int, radius: int) -> Image.Image:
+    mask = Image.new("L", (width, height), 0)
     draw = ImageDraw.Draw(mask)
-    draw.rounded_rectangle((0, 0, size - 1, size - 1), radius=radius, fill=255)
+    draw.rounded_rectangle((0, 0, width - 1, height - 1), radius=radius, fill=255)
     return mask
 
 
@@ -68,16 +69,14 @@ def build_logo_icon_png() -> Path:
 def _load_master_risi() -> Image.Image:
     if not SOURCE_RISI.exists():
         raise FileNotFoundError(f"Master Risi artwork not found at {SOURCE_RISI}")
-    base = Image.open(SOURCE_RISI).convert("RGBA").resize((CANVAS_SIZE, CANVAS_SIZE), Image.Resampling.LANCZOS)
+    base = Image.open(SOURCE_RISI).convert("RGBA").resize((CANVAS_WIDTH, CANVAS_HEIGHT), Image.Resampling.LANCZOS)
     return base
 
 
 def build_static_risi(base: Image.Image) -> Path:
-    """Save the crisp rounded static fallback image of Risi."""
-    out = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (0, 0, 0, 0))
-    out.paste(base, (0, 0), _rounded_mask(CANVAS_SIZE, 42))
+    """Save the crisp full-bleed static fallback image of Risi."""
     out_path = BRAND_DIR / "risi_static.png"
-    out.save(out_path, optimize=True)
+    base.convert("RGB").save(out_path, optimize=True)
     return out_path
 
 
@@ -96,22 +95,22 @@ def _save_gif(frames: list[Image.Image], out_path: Path) -> None:
 def build_floating_stars_gif(base: Image.Image) -> Path:
     rng = random.Random(42)
     stars = [
-        (rng.randint(20, CANVAS_SIZE - 20), rng.randint(18, CANVAS_SIZE - 70), rng.uniform(5, 11), rng.uniform(0, 2 * math.pi))
-        for _ in range(16)
+        (rng.randint(20, CANVAS_WIDTH - 20), rng.randint(16, CANVAS_HEIGHT - 85), rng.uniform(5, 11), rng.uniform(0, 2 * math.pi))
+        for _ in range(18)
     ]
-    streaks = [(rng.randint(25, CANVAS_SIZE - 25), rng.uniform(0, 1.0)) for _ in range(4)]
+    streaks = [(rng.randint(25, CANVAS_WIDTH - 25), rng.uniform(0, 1.0)) for _ in range(5)]
     frames: list[Image.Image] = []
 
     for f in range(FRAME_COUNT):
         t = f / FRAME_COUNT
-        overlay = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (0, 0, 0, 0))
+        overlay = Image.new("RGBA", (CANVAS_WIDTH, CANVAS_HEIGHT), (0, 0, 0, 0))
         draw = ImageDraw.Draw(overlay)
 
         for sx, start_t in streaks:
             p = (t + start_t) % 1.0
-            y = -20 + p * (CANVAS_SIZE - 40)
-            alpha = int(200 * math.sin(p * math.pi))
-            draw.line([(sx, y - 28), (sx, y)], fill=(253, 224, 71, alpha // 2), width=2)
+            y = -20 + p * (CANVAS_HEIGHT - 60)
+            alpha = int(210 * math.sin(p * math.pi))
+            draw.line([(sx, y - 30), (sx, y)], fill=(253, 224, 71, alpha // 2), width=2)
             _draw_four_point_star(draw, sx, y, outer=6, inner=2.2, fill=(254, 240, 138, alpha))
 
         for x, y, r, phase in stars:
@@ -120,9 +119,7 @@ def build_floating_stars_gif(base: Image.Image) -> Path:
             _draw_four_point_star(draw, x, y, outer=r * pulse, inner=r * 0.32 * pulse, fill=(254, 240, 138, alpha))
 
         comp = Image.alpha_composite(base, overlay)
-        framed = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (18, 14, 46, 255))
-        framed.paste(comp, (0, 0), _rounded_mask(CANVAS_SIZE, 42))
-        frames.append(framed)
+        frames.append(comp)
 
     out_path = AMBIENT_DIR / "risi_floating_stars.gif"
     _save_gif(frames, out_path)
@@ -132,27 +129,25 @@ def build_floating_stars_gif(base: Image.Image) -> Path:
 def build_snowfall_gif(base: Image.Image) -> Path:
     rng = random.Random(7)
     flakes = [
-        (rng.randint(0, CANVAS_SIZE), rng.uniform(0, 1.0), rng.uniform(2.5, 5.5), rng.uniform(0, 2 * math.pi))
-        for _ in range(28)
+        (rng.randint(0, CANVAS_WIDTH), rng.uniform(0, 1.0), rng.uniform(2.5, 5.5), rng.uniform(0, 2 * math.pi))
+        for _ in range(30)
     ]
-    tint = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (56, 114, 180, 42))
+    tint = Image.new("RGBA", (CANVAS_WIDTH, CANVAS_HEIGHT), (56, 114, 180, 38))
     tinted_base = Image.alpha_composite(base, tint)
     frames: list[Image.Image] = []
 
     for f in range(FRAME_COUNT):
         t = f / FRAME_COUNT
-        overlay = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (0, 0, 0, 0))
+        overlay = Image.new("RGBA", (CANVAS_WIDTH, CANVAS_HEIGHT), (0, 0, 0, 0))
         draw = ImageDraw.Draw(overlay)
         for bx, offset, r, phase in flakes:
             p = (t + offset) % 1.0
-            y = p * CANVAS_SIZE
-            x = (bx + math.sin(2 * math.pi * t + phase) * 10) % CANVAS_SIZE
+            y = p * CANVAS_HEIGHT
+            x = (bx + math.sin(2 * math.pi * t + phase) * 10) % CANVAS_WIDTH
             alpha = int(235 * (0.55 + 0.45 * math.sin(p * math.pi)))
             draw.ellipse((x - r, y - r, x + r, y + r), fill=(224, 242, 254, alpha))
         comp = Image.alpha_composite(tinted_base, overlay)
-        framed = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (15, 29, 58, 255))
-        framed.paste(comp, (0, 0), _rounded_mask(CANVAS_SIZE, 42))
-        frames.append(framed)
+        frames.append(comp)
 
     out_path = AMBIENT_DIR / "risi_snowfall.gif"
     _save_gif(frames, out_path)
@@ -161,24 +156,22 @@ def build_snowfall_gif(base: Image.Image) -> Path:
 
 def build_rain_droplets_gif(base: Image.Image) -> Path:
     rng = random.Random(19)
-    drops = [(rng.randint(-30, CANVAS_SIZE), rng.uniform(0, 1.0), rng.randint(14, 24)) for _ in range(30)]
-    tint = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (14, 48, 80, 55))
+    drops = [(rng.randint(-30, CANVAS_WIDTH), rng.uniform(0, 1.0), rng.randint(14, 24)) for _ in range(32)]
+    tint = Image.new("RGBA", (CANVAS_WIDTH, CANVAS_HEIGHT), (14, 48, 80, 48))
     tinted_base = Image.alpha_composite(base, tint)
     frames: list[Image.Image] = []
 
     for f in range(FRAME_COUNT):
         t = f / FRAME_COUNT
-        overlay = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (0, 0, 0, 0))
+        overlay = Image.new("RGBA", (CANVAS_WIDTH, CANVAS_HEIGHT), (0, 0, 0, 0))
         draw = ImageDraw.Draw(overlay)
         for bx, offset, length in drops:
             p = (t + offset) % 1.0
-            y = p * (CANVAS_SIZE + 30) - 15
-            x = (bx + p * 36) % (CANVAS_SIZE + 20)
+            y = p * (CANVAS_HEIGHT + 30) - 15
+            x = (bx + p * 36) % (CANVAS_WIDTH + 20)
             draw.line([(x, y), (x + 4, y + length)], fill=(125, 211, 252, 185), width=2)
         comp = Image.alpha_composite(tinted_base, overlay)
-        framed = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (15, 32, 48, 255))
-        framed.paste(comp, (0, 0), _rounded_mask(CANVAS_SIZE, 42))
-        frames.append(framed)
+        frames.append(comp)
 
     out_path = AMBIENT_DIR / "risi_rain_droplets.gif"
     _save_gif(frames, out_path)
@@ -188,27 +181,25 @@ def build_rain_droplets_gif(base: Image.Image) -> Path:
 def build_sunshine_sparkles_gif(base: Image.Image) -> Path:
     rng = random.Random(23)
     motes = [
-        (rng.randint(18, CANVAS_SIZE - 18), rng.uniform(0, 1.0), rng.uniform(3, 8), rng.uniform(0, 2 * math.pi))
-        for _ in range(20)
+        (rng.randint(18, CANVAS_WIDTH - 18), rng.uniform(0, 1.0), rng.uniform(3, 8), rng.uniform(0, 2 * math.pi))
+        for _ in range(22)
     ]
-    tint = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (251, 191, 36, 30))
+    tint = Image.new("RGBA", (CANVAS_WIDTH, CANVAS_HEIGHT), (251, 191, 36, 26))
     tinted_base = Image.alpha_composite(base, tint)
     frames: list[Image.Image] = []
 
     for f in range(FRAME_COUNT):
         t = f / FRAME_COUNT
-        overlay = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (0, 0, 0, 0))
+        overlay = Image.new("RGBA", (CANVAS_WIDTH, CANVAS_HEIGHT), (0, 0, 0, 0))
         draw = ImageDraw.Draw(overlay)
         for bx, offset, r, phase in motes:
             p = (t + offset) % 1.0
-            y = CANVAS_SIZE - p * CANVAS_SIZE
+            y = CANVAS_HEIGHT - p * CANVAS_HEIGHT
             x = bx + math.sin(2 * math.pi * t + phase) * 8
             alpha = int(220 * math.sin(p * math.pi))
             _draw_four_point_star(draw, x, y, outer=r, inner=r * 0.35, fill=(253, 224, 71, alpha))
         comp = Image.alpha_composite(tinted_base, overlay)
-        framed = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (42, 29, 61, 255))
-        framed.paste(comp, (0, 0), _rounded_mask(CANVAS_SIZE, 42))
-        frames.append(framed)
+        frames.append(comp)
 
     out_path = AMBIENT_DIR / "risi_sunshine_sparkles.gif"
     _save_gif(frames, out_path)
@@ -218,27 +209,25 @@ def build_sunshine_sparkles_gif(base: Image.Image) -> Path:
 def build_spring_petals_gif(base: Image.Image) -> Path:
     rng = random.Random(31)
     petals = [
-        (rng.randint(0, CANVAS_SIZE), rng.uniform(0, 1.0), rng.uniform(5, 9), rng.uniform(0, 2 * math.pi))
-        for _ in range(22)
+        (rng.randint(0, CANVAS_WIDTH), rng.uniform(0, 1.0), rng.uniform(5, 9), rng.uniform(0, 2 * math.pi))
+        for _ in range(24)
     ]
-    tint = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (244, 114, 182, 26))
+    tint = Image.new("RGBA", (CANVAS_WIDTH, CANVAS_HEIGHT), (244, 114, 182, 22))
     tinted_base = Image.alpha_composite(base, tint)
     frames: list[Image.Image] = []
 
     for f in range(FRAME_COUNT):
         t = f / FRAME_COUNT
-        overlay = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (0, 0, 0, 0))
+        overlay = Image.new("RGBA", (CANVAS_WIDTH, CANVAS_HEIGHT), (0, 0, 0, 0))
         draw = ImageDraw.Draw(overlay)
         for bx, offset, r, phase in petals:
             p = (t + offset) % 1.0
-            y = p * CANVAS_SIZE
-            x = (bx + math.sin(2 * math.pi * t + phase) * 18) % CANVAS_SIZE
+            y = p * CANVAS_HEIGHT
+            x = (bx + math.sin(2 * math.pi * t + phase) * 18) % CANVAS_WIDTH
             alpha = int(225 * (0.5 + 0.5 * math.sin(p * math.pi)))
             draw.ellipse((x - r, y - r * 0.6, x + r, y + r * 0.6), fill=(249, 168, 212, alpha))
         comp = Image.alpha_composite(tinted_base, overlay)
-        framed = Image.new("RGBA", (CANVAS_SIZE, CANVAS_SIZE), (41, 21, 59, 255))
-        framed.paste(comp, (0, 0), _rounded_mask(CANVAS_SIZE, 42))
-        frames.append(framed)
+        frames.append(comp)
 
     out_path = AMBIENT_DIR / "risi_spring_petals.gif"
     _save_gif(frames, out_path)
