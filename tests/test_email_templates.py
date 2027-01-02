@@ -2,7 +2,13 @@
 
 from pathlib import Path
 
-from risemail.email_templates import render_daily_email, render_weekly_email
+import pytest
+
+from risemail.email_templates import (
+    build_feedback_links,
+    render_daily_email,
+    render_weekly_email,
+)
 from risemail.lesson_manager import WeeklyLesson
 from risemail.quote_manager import DailyQuote
 
@@ -26,6 +32,37 @@ def test_render_daily_email_escapes_html_and_handles_missing_author() -> None:
     assert "Focus &lt; Distractions" in rendered.html_body
     assert "Anonymous" in rendered.html_body
     assert "Focus < Distractions" in rendered.text_body
+    assert "Verified streak:" not in rendered.html_body
+
+
+def test_render_daily_email_supports_verified_streak_and_feedback_links() -> None:
+    quote = DailyQuote(
+        id="q2",
+        quote="Consistency builds trust with yourself one calm morning at a time.",
+        author="RiseMail",
+        explanation="Long explanations wrap cleanly inside fixed-layout email cards.",
+        action="Write down one tiny win today.",
+    )
+
+    rendered = render_daily_email(
+        quote,
+        "Saturday, Jan 02, 2027",
+        DAILY_TEMPLATE,
+        verified_streak_days=5,
+        feedback_base_url="https://example.com/feedback",
+    )
+
+    assert "Verified streak: 5 days" in rendered.html_body
+    assert "Inspired" in rendered.html_body
+    assert "Calm" in rendered.html_body
+    assert "Focused" in rendered.html_body
+    assert "Neutral" in rendered.html_body
+    assert "https://example.com/feedback?entry=q2&amp;mood=inspired" in rendered.html_body
+
+
+def test_build_feedback_links_requires_https() -> None:
+    with pytest.raises(ValueError):
+        build_feedback_links("http://insecure.example.com", "q1")
 
 
 def test_render_weekly_email_includes_all_seven_challenge_steps() -> None:
@@ -44,5 +81,6 @@ def test_render_weekly_email_includes_all_seven_challenge_steps() -> None:
 
     assert "Deep Work" in rendered.subject
     assert "Productivity" in rendered.html_body
+    assert "risi_reading.png" in rendered.html_body
     assert rendered.html_body.count("<li ") == 7
     assert "7. Day 7: Focus" in rendered.text_body
