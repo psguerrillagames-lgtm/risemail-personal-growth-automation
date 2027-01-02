@@ -17,6 +17,11 @@ from risemail.email_sender import (
 )
 from risemail.email_templates import RenderedEmail, render_daily_email, render_weekly_email
 from risemail.lesson_manager import load_lessons, select_next_lesson
+from risemail.ollama_generator import (
+    DEFAULT_OLLAMA_MODEL,
+    OllamaGenerationError,
+    generate_daily_quote_with_ollama,
+)
 from risemail.quote_manager import load_quotes, select_next_quote
 from risemail.scheduler import (
     format_date_label,
@@ -66,14 +71,31 @@ def run_daily(
     date_label: str,
     dry_run: bool = False,
     force: bool = False,
+    use_ollama: bool = False,
+    ollama_model: str = DEFAULT_OLLAMA_MODEL,
 ) -> bool:
     """Send (or preview) the Daily Rise email. Returns True if executed."""
     if not should_send_daily(state, date_str, force=force):
         logger.info("Daily Rise already sent for %s; skipping duplicate delivery.", date_str)
         return False
 
-    quotes = load_quotes(config.daily_quotes_path)
-    quote, updated_history = select_next_quote(quotes, state.sent_quote_ids)
+    updated_history = state.sent_quote_ids
+    quote = None
+
+    if use_ollama:
+        try:
+            quote = generate_daily_quote_with_ollama(
+                model=ollama_model,
+                quote_id=f"ollama-{date_str}",
+            )
+            logger.info("Generated fresh Daily Rise quote via Ollama model '%s'.", ollama_model)
+        except OllamaGenerationError as exc:
+            logger.warning("Ollama unavailable (%s); falling back to daily_quotes.json.", exc)
+
+    if quote is None:
+        quotes = load_quotes(config.daily_quotes_path)
+        quote, updated_history = select_next_quote(quotes, state.sent_quote_ids)
+
     rendered = render_daily_email(quote, date_label, config.daily_template_path)
 
     message_id = _deliver_or_preview(config, rendered, dry_run=dry_run)
@@ -140,6 +162,16 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Run one-time interactive Gmail OAuth 2.0 setup to create token.json.",
     )
+    parser.add_argument(
+        "--use-ollama",
+        action="store_true",
+        help="Generate a fresh Daily Rise quote + LinkedIn draft using local Ollama.",
+    )
+    parser.add_argument(
+        "--ollama-model",
+        default=DEFAULT_OLLAMA_MODEL,
+        help=f"Ollama model name to use with --use-ollama (default: {DEFAULT_OLLAMA_MODEL}).",
+    )
     return parser.parse_args(argv)
 
 
@@ -165,7 +197,16 @@ def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
         state = load_state(config.state_path)
 
         if args.mode in ("daily", "auto"):
-            run_daily(config, state, date_str, date_label, dry_run=args.dry_run, force=args.force)
+            run_daily(
+                config,
+                state,
+                date_str,
+                date_label,
+                dry_run=args.dry_run,
+                force=args.force,
+                use_ollama=args.use_ollama,
+                ollama_model=args.ollama_model,
+            )
 
         if args.mode == "weekly" or (args.mode == "auto" and is_weekly_day(config.timezone, now=now)):
             run_weekly(config, state, date_str, date_label, dry_run=args.dry_run, force=args.force)
