@@ -19,6 +19,7 @@ class DailyQuote:
     author: str | None
     explanation: str
     action: str
+    linkedin_post: str | None = None
 
 
 def load_quotes(quotes_path: Path) -> list[DailyQuote]:
