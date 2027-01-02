@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 68" width="280" height="68" role="img" aria-label="RiseMail logo">
+  <defs>
+    <linearGradient id="rml-env" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="rml-star" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <!-- Symbol: Envelope + Rising Golden Star -->
+  <g transform="translate(4,2)">
+    <rect x="6" y="20" width="52" height="36" rx="9" fill="none" stroke="url(#rml-env)" stroke-width="4.5"/>
+    <path d="M8 24 L32 41 L56 24" fill="none" stroke="url(#rml-env)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 6 L35.6 15.6 L45.5 19 L35.6 22.4 L32 32 L28.4 22.4 L18.5 19 L28.4 15.6 Z" fill="url(#rml-star)"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="78" y="37" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" fill="#ffffff" letter-spacing="-0.5">Rise<tspan fill="#c4b5fd">Mail</tspan></text>
+  <text x="79" y="55" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#cbd5e1" letter-spacing="0.2">Your daily dose of growth</text>
+</svg>
