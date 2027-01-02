@@ -65,8 +65,9 @@ def generate_daily_quote_with_ollama(
     model: str = DEFAULT_OLLAMA_MODEL,
     api_url: str = DEFAULT_OLLAMA_URL,
     topic: str | None = None,
-    timeout_seconds: int = 30,
+    timeout_seconds: int = 60,
     quote_id: str = "ollama-daily",
+    num_gpu: int | None = 0,
 ) -> DailyQuote:
     """Call a local Ollama instance to generate a fresh DailyQuote."""
     payload: dict[str, Any] = {
@@ -75,6 +76,8 @@ def generate_daily_quote_with_ollama(
         "stream": False,
         "format": "json",
     }
+    if num_gpu is not None:
+        payload["options"] = {"num_gpu": num_gpu}
     request = urllib.request.Request(
         api_url,
         data=json.dumps(payload).encode("utf-8"),
